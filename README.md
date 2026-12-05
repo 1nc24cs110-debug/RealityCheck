@@ -1,3 +1,4 @@
+# RealityCheck
 # Modern Animated Sign In & Sign Up Page
 
 A sleek, responsive, and animated user authentication interface inspired by the Pinterest design showcase (original concept by BOSS0exe).
