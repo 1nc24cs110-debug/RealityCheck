@@ -1,0 +1,20 @@
+{
+  "name": "login-signup-page",
+  "version": "1.0.0",
+  "description": "Modern animated login and signup page replica inspired by Pinterest design",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve . -l 3000",
+    "dev": "npx serve . -l 3000"
+  },
+  "keywords": [
+    "login",
+    "signup",
+    "animation",
+    "slider",
+    "modern-ui"
+  ],
+  "author": "",
+  "license": "MIT"
+}
+

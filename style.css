@@ -1,0 +1,424 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    background-color: rgb(27, 27, 27);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    min-height: 100vh;
+    padding: 20px;
+    overflow-x: hidden;
+}
+
+/* Main Form Card Container */
+.container {
+    background-color: #ffffff;
+    border-radius: 30px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+    position: relative;
+    overflow: hidden;
+    width: 768px;
+    max-width: 100%;
+    min-height: 480px;
+    transition: transform 0.3s ease;
+}
+
+.container h1 {
+    font-weight: 700;
+    font-size: 32px;
+    color: #1a1a1a;
+    letter-spacing: -0.5px;
+    margin-bottom: 5px;
+}
+
+.container p {
+    font-size: 14px;
+    line-height: 22px;
+    letter-spacing: 0.3px;
+    margin: 20px 0;
+}
+
+.container span {
+    font-size: 12px;
+    color: #666;
+    font-weight: 500;
+    margin-bottom: 6px;
+}
+
+.container a.forgot-link {
+    color: #333333;
+    font-size: 13px;
+    text-decoration: none;
+    margin: 15px 0 10px;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.container a.forgot-link:hover {
+    color: rgb(255, 13, 13);
+    text-decoration: underline;
+}
+
+/* Button Styles */
+.container button {
+    background-color: rgb(255, 13, 13);
+    color: #ffffff;
+    font-size: 12px;
+    padding: 12px 45px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    margin-top: 12px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(255, 13, 13, 0.35);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.container button:hover {
+    background-color: rgb(235, 5, 5);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(255, 13, 13, 0.45);
+}
+
+.container button:active {
+    transform: translateY(0);
+}
+
+.container button.hidden {
+    background-color: transparent;
+    border: 1.5px solid #ffffff;
+    color: #ffffff;
+    box-shadow: none;
+}
+
+.container button.hidden:hover {
+    background-color: #ffffff;
+    color: rgb(255, 13, 13);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+}
+
+/* Form Styling */
+.container form {
+    background-color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 0 40px;
+    height: 100%;
+    text-align: center;
+}
+
+.input-group {
+    position: relative;
+    width: 100%;
+}
+
+.container input {
+    background-color: #eeeeee;
+    border: 1px solid transparent;
+    margin: 8px 0;
+    padding: 12px 16px;
+    font-size: 13px;
+    border-radius: 8px;
+    width: 100%;
+    outline: none;
+    color: #333333;
+    transition: all 0.25s ease;
+}
+
+.container input::placeholder {
+    color: #888888;
+    font-weight: 400;
+}
+
+.container input:focus {
+    background-color: #ffffff;
+    border-color: rgba(255, 13, 13, 0.4);
+    box-shadow: 0 0 0 3px rgba(255, 13, 13, 0.12);
+}
+
+/* Password Eye Icon Toggle */
+.password-group {
+    position: relative;
+    width: 100%;
+}
+
+.password-group input {
+    padding-right: 42px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #777;
+    font-size: 18px;
+    cursor: pointer;
+    transition: color 0.2s ease;
+    user-select: none;
+}
+
+.toggle-password:hover {
+    color: rgb(255, 13, 13);
+}
+
+/* Sliding Form Containers */
+.form-container {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    transition: all 0.6s ease-in-out;
+}
+
+.sign-in {
+    left: 0;
+    width: 50%;
+    z-index: 2;
+}
+
+.container.active .sign-in {
+    transform: translateX(100%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.sign-up {
+    left: 0;
+    width: 50%;
+    opacity: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.container.active .sign-up {
+    transform: translateX(100%);
+    opacity: 1;
+    z-index: 5;
+    pointer-events: auto;
+    animation: move 0.6s;
+}
+
+@keyframes move {
+    0%, 49.99% {
+        opacity: 0;
+        z-index: 1;
+    }
+    50%, 100% {
+        opacity: 1;
+        z-index: 5;
+    }
+}
+
+/* Social Media Icons */
+.social-icons {
+    margin: 18px 0;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.social-icons a.icons {
+    border: 1px solid #d5d5d5;
+    border-radius: 20%;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 42px;
+    height: 42px;
+    color: #333333;
+    font-size: 18px;
+    text-decoration: none;
+    background-color: #ffffff;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.social-icons a.icons:hover {
+    border-color: rgb(255, 13, 13);
+    color: rgb(255, 13, 13);
+    transform: translateY(-3px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+/* Sliding Overlay Panel Container */
+.toggle-container {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 50%;
+    height: 100%;
+    overflow: hidden;
+    transition: all 0.6s ease-in-out;
+    border-radius: 20px;
+    z-index: 1000;
+}
+
+.container.active .toggle-container {
+    transform: translateX(-100%);
+    border-radius: 20px;
+}
+
+/* Red Overlay Background */
+.toggle {
+    background-color: rgb(255, 13, 13);
+    background: linear-gradient(135deg, #ff1a1a 0%, #e60000 100%);
+    height: 100%;
+    color: #ffffff;
+    position: relative;
+    left: -100%;
+    width: 200%;
+    transform: translateX(0);
+    transition: all 0.6s ease-in-out;
+}
+
+.container.active .toggle {
+    transform: translateX(50%);
+}
+
+.toggle-panel {
+    position: absolute;
+    width: 50%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 0 35px;
+    text-align: center;
+    top: 0;
+    transform: translateX(0);
+    transition: all 0.6s ease-in-out;
+}
+
+.toggle-panel h1 {
+    color: #ffffff;
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.toggle-panel p {
+    color: #ffffff;
+    font-size: 14px;
+    line-height: 22px;
+}
+
+.toggle-left {
+    transform: translateX(-200%);
+}
+
+.container.active .toggle-left {
+    transform: translateX(0);
+}
+
+.toggle-right {
+    right: 0;
+    transform: translateX(0);
+}
+
+.container.active .toggle-right {
+    transform: translateX(200%);
+}
+
+.mobile-switch {
+    display: none;
+}
+
+/* Toast Notification Styles */
+.toast {
+    visibility: hidden;
+    min-width: 280px;
+    background-color: #222222;
+    color: #ffffff;
+    text-align: center;
+    border-radius: 12px;
+    padding: 14px 24px;
+    position: fixed;
+    z-index: 2000;
+    bottom: 30px;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    border-left: 5px solid rgb(255, 13, 13);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.3s, transform 0.3s, visibility 0.3s;
+}
+
+.toast.show {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.toast.success {
+    border-left-color: #10b981;
+}
+
+.toast.error {
+    border-left-color: rgb(255, 13, 13);
+}
+
+/* Responsive Mobile Layout */
+@media (max-width: 768px) {
+    .container {
+        min-height: 520px;
+        width: 100%;
+        max-width: 440px;
+        border-radius: 24px;
+    }
+
+    .form-container {
+        width: 100%;
+    }
+
+    .sign-in {
+        width: 100%;
+    }
+
+    .container.active .sign-in {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+
+    .sign-up {
+        width: 100%;
+        transform: translateY(100%);
+    }
+
+    .container.active .sign-up {
+        transform: translateY(0);
+        opacity: 1;
+        z-index: 5;
+    }
+
+    .toggle-container {
+        display: none;
+    }
+
+    /* Mobile switcher link at bottom */
+    .mobile-switch {
+        display: block;
+        margin-top: 15px;
+        font-size: 13px;
+        color: #555;
+    }
+
+    .mobile-switch span {
+        color: rgb(255, 13, 13);
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: underline;
+    }
+}

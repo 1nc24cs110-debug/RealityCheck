@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In & Sign Up - Modern Animated Page</title>
+    <!-- Google Fonts: Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Boxicons CDN -->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Notification Toast Container -->
+    <div id="toast" class="toast"></div>
+
+    <div class="container" id="container">
+        <!-- Sign Up Form (Left when active) -->
+        <div class="form-container sign-up">
+            <form id="signUpForm">
+                <h1>Create Account</h1>
+                <div class="social-icons">
+                    <a href="#" class="icons" title="Sign up with Google" aria-label="Google"><i class='bx bxl-google'></i></a>
+                    <a href="#" class="icons" title="Sign up with Facebook" aria-label="Facebook"><i class='bx bxl-facebook'></i></a>
+                    <a href="#" class="icons" title="Sign up with GitHub" aria-label="GitHub"><i class='bx bxl-github'></i></a>
+                    <a href="#" class="icons" title="Sign up with LinkedIn" aria-label="LinkedIn"><i class='bx bxl-linkedin'></i></a>
+                </div>
+                <span>Register with E-mail</span>
+                <div class="input-group">
+                    <input type="text" id="signUpName" placeholder="Name" required autocomplete="name">
+                </div>
+                <div class="input-group">
+                    <input type="email" id="signUpEmail" placeholder="Enter E-mail" required autocomplete="email">
+                </div>
+                <div class="input-group password-group">
+                    <input type="password" id="signUpPassword" placeholder="Enter Password" required autocomplete="new-password">
+                    <i class='bx bx-hide toggle-password' data-target="signUpPassword" title="Show/Hide Password"></i>
+                </div>
+                <button type="submit" id="signUpSubmitBtn">Sign Up</button>
+                <p class="mobile-switch">Already have an account? <span id="mobileToSignIn">Sign In</span></p>
+            </form>
+        </div>
+
+        <!-- Sign In Form (Left initially) -->
+        <div class="form-container sign-in">
+            <form id="signInForm">
+                <h1>Sign In</h1>
+                <div class="social-icons">
+                    <a href="#" class="icons" title="Sign in with Google" aria-label="Google"><i class='bx bxl-google'></i></a>
+                    <a href="#" class="icons" title="Sign in with Facebook" aria-label="Facebook"><i class='bx bxl-facebook'></i></a>
+                    <a href="#" class="icons" title="Sign in with GitHub" aria-label="GitHub"><i class='bx bxl-github'></i></a>
+                    <a href="#" class="icons" title="Sign in with LinkedIn" aria-label="LinkedIn"><i class='bx bxl-linkedin'></i></a>
+                </div>
+                <span>Sign in With Email & Password</span>
+                <div class="input-group">
+                    <input type="email" id="signInEmail" placeholder="Enter E-mail" required autocomplete="email">
+                </div>
+                <div class="input-group password-group">
+                    <input type="password" id="signInPassword" placeholder="Enter Password" required autocomplete="current-password">
+                    <i class='bx bx-hide toggle-password' data-target="signInPassword" title="Show/Hide Password"></i>
+                </div>
+                <a href="#" class="forgot-link" id="forgotPasswordBtn">Forget Password?</a>
+                <button type="submit" id="signInSubmitBtn">Sign In</button>
+                <p class="mobile-switch">Don't have an account? <span id="mobileToSignUp">Sign Up</span></p>
+            </form>
+        </div>
+
+        <!-- Sliding Animated Toggle Panel -->
+        <div class="toggle-container">
+            <div class="toggle">
+                <!-- Left Panel (Visible when user is in Sign Up view) -->
+                <div class="toggle-panel toggle-left">
+                    <h1>Welcome To <br> Hyper-S</h1>
+                    <p>Sign in With Email & Password</p>
+                    <button class="hidden" id="login">Sign In</button>
+                </div>
+
+                <!-- Right Panel (Visible when user is in Sign In view) -->
+                <div class="toggle-panel toggle-right">
+                    <h1>Hello World</h1>
+                    <p>Sign up now and enjoy our site</p>
+                    <button class="hidden" id="register">Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Script -->
+    <script src="script.js"></script>
+</body>
+</html>
